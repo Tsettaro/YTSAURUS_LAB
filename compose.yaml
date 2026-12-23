@@ -1,0 +1,24 @@
+services:
+  yt:
+    image: ghcr.io/ytsaurus/local:stable
+    container_name: yt
+    hostname: yt
+    ports:
+      - "127.0.0.1:8000:80"
+    environment:
+      YT_PROXY: "localhost:80"
+      CSV01: '<columns=[visit_date;visits;visitors];enable_column_names_header=%true;field_separator=",">schemaful_dsv'
+      CSV02: '<columns=[page;views;visits];enable_column_names_header=%true;field_separator=",">schemaful_dsv'
+      CSV03: '<columns=[visits;carts;orders];enable_column_names_header=%true;field_separator=",">schemaful_dsv'
+      CSV04: '<columns=[channel;visits;orders;conversion_pct];enable_column_names_header=%true;field_separator=",">schemaful_dsv'
+      CSV05: '<columns=[device;carts;abandoned;abandon_pct];enable_column_names_header=%true;field_separator=",">schemaful_dsv'
+    volumes:
+      - ./:/lab:Z
+    working_dir: /lab
+    command:
+      - "--id"
+      - "primary"
+      - "-c"
+      - "{name=query-tracker}"
+      - "-c"
+      - '{name=yql-agent;config={path="/usr/bin";count=1;artifacts_path="/usr/bin"}}'
